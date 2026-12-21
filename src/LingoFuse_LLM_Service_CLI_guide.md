@@ -86,7 +86,7 @@ Prerequisite: a model file (`NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-IQ4_NL.ggu
 **Windows (PowerShell)**:
 
 ```powershell
-cd C:\Temp\temp2
+cd <temp>\temp2
 .\llm_service.exe
 ```
 
@@ -159,7 +159,7 @@ Open the terminal in the **directory containing the model and the executable** s
 **Windows (PowerShell)**:
 
 ```powershell
-cd C:\Temp\temp2
+cd <temp>\temp2
 .\llm_service.exe
 ```
 
@@ -264,7 +264,7 @@ After a successful start, the service prints a status banner:
 **Windows (PowerShell)**:
 
 ```powershell
-.\llm_service.exe --model-path D:\models\qwen2.5-7b.gguf
+.\llm_service.exe --model-path <models>\qwen2.5-7b.gguf
 ```
 
 **Linux (Shell)**:
@@ -747,7 +747,7 @@ Every command-line parameter has an equivalent environment variable, suitable fo
 
 | Environment variable | Corresponding option | Example value |
 |---|---|---|
-| `LLM_MODEL_PATH` | `--model-path` | `D:\models\qwen.gguf` |
+| `LLM_MODEL_PATH` | `--model-path` | `<models>\qwen.gguf` |
 | `LLM_CONTEXT_SIZE` | `--context-size` | `8192` |
 | `LLM_MAX_TOKENS` | `--max-tokens` | `2048` |
 | `LLM_THREADS` | `--threads` | `8` |
@@ -1063,7 +1063,7 @@ flowchart LR
 Get-ChildItem *.gguf
 
 # Or launch with an absolute path
-.\llm_service.exe --model-path D:\models\NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-IQ4_NL.gguf
+.\llm_service.exe --model-path <models>\NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-IQ4_NL.gguf
 ```
 
 **Linux (Shell)**:
@@ -1084,7 +1084,7 @@ ls -lh *.gguf
 
 ```powershell
 # Add the dynamic library directory to the temporary PATH
-$env:PATH = "D:\LingoFuse\Binary;$env:PATH"
+$env:PATH = "<lingofuse-root>\Binary;$env:PATH"
 .\llm_service.exe
 ```
 
