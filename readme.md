@@ -193,12 +193,13 @@ flowchart TB
 
 ### Components
 
-| Component | Language | Job |
-|---|---|---|
-| `agent_service` | C++ | Beacon. One per mesh. |
-| `agent_api` | C++ | Tool provider. Replace with your functions. |
-| `llm_cpp_tool` + `llm_client` | C++ | Client SDK + CLI / REPL. |
-| `llm_proxy_tool.py` | Python | Server-side tool execution. Zero client changes. |
+**`agent_service`**: Language: C++; Job: Beacon. One per mesh.
+
+**`agent_api`**: Language: C++; Job: Tool provider. Replace with your functions.
+
+**`llm_cpp_tool` + `llm_client`**: Language: C++; Job: Client SDK + CLI / REPL.
+
+**`llm_proxy_tool.py`**: Language: Python; Job: Server-side tool execution. Zero client changes.
 
 Supporting services: `llm_service.py`, `llm_proxy.py`, `bridge.py`, `mcp_api_tool.py`.
 
@@ -224,13 +225,15 @@ The client is unaware of the tool. Your C++ function is the only thing that actu
 
 ### Prerequisites
 
-| Item | Version |
-|---|---|
-| **CMake** | 3.16+ |
-| **C++ Compiler** | MSVC 2019+ (Windows), GCC 9+ (Linux), Clang 10+ (macOS) |
-| **C++ Standard** | C++17 |
-| **Python** | 3.10+ (for the Python service layer) |
-| **LingoFuse** | Latest main branch |
+**CMake**: 3.16+.
+
+**C++ Compiler**: MSVC 2019+ (Windows), GCC 9+ (Linux), Clang 10+ (macOS).
+
+**C++ Standard**: C++17.
+
+**Python**: 3.10+ (for the Python service layer).
+
+**LingoFuse**: Latest main branch.
 
 ### Step 1 — Clone LingoFuse
 
@@ -282,23 +285,25 @@ cmake --build ../build -j
 
 Executables are written into `src/`:
 
-| Artifact | Type | Description |
-|---|---|---|
-| `agent_service` | Executable | Beacon / tool registry |
-| `agent_api` | Executable | Tool provider template |
-| `llm_cpp_tool` | Executable | C++ LLM CLI / REPL |
-| `llm_client.lib` / `libllm_client.a` | Static library | Link into your C++ application |
-| `lingofuse_c_wrapper.lib` / `.a` | Static library | C ABI dynamic loader |
+**`agent_service`**: Type: Executable; Beacon / tool registry.
+
+**`agent_api`**: Type: Executable; Tool provider template.
+
+**`llm_cpp_tool`**: Type: Executable; C++ LLM CLI / REPL.
+
+**`llm_client.lib` / `libllm_client.a`**: Type: Static library; Link into your C++ application.
+
+**`lingofuse_c_wrapper.lib` / `.a`**: Type: Static library; C ABI dynamic loader.
 
 ### Step 5 — Place the Runtime Library
 
 Copy the LingoFuse runtime library from `LingoFuse/Binary/` next to the executables:
 
-| Platform | File |
-|---|---|
-| Windows | `LingoFuse64.dll` |
-| Linux | `liblingofuse.so` |
-| macOS | `liblingofuse.dylib` |
+**Windows**: File: `LingoFuse64.dll`.
+
+**Linux**: File: `liblingofuse.so`.
+
+**macOS**: File: `liblingofuse.dylib`.
 
 ### Step 6 — Install Python Dependencies
 
@@ -334,52 +339,51 @@ python llm_proxy_tool.py --backend-url http://127.0.0.1:1234/v1
 
 ### Start Here
 
-| Document | What it covers |
-|---|---|
-| [**QUICK_START.md**](QUICK_START.md) | Run the LLM in 15 minutes with the pre-built package. No compiler needed. |
-| [**LingoFuse-cppAgent_Real_World_Application_Workflows.md**](LingoFuse-cppAgent_Real_World_Application_Workflows.md) | Real engineering workflows — quant pricing, cross-language reuse, private AI, AI-assisted C++ dev, enterprise platform. Who does the work, what triggers it, what the output looks like. |
+**[QUICK_START.md](QUICK_START.md)**: Run the LLM in 15 minutes with the pre-built package. No compiler needed.
+
+**[LingoFuse-cppAgent_Real_World_Application_Workflows.md](LingoFuse-cppAgent_Real_World_Application_Workflows.md)**: Real engineering workflows — quant pricing, cross-language reuse, private AI, AI-assisted C++ dev, enterprise platform. Who does the work, what triggers it, what the output looks like.
 
 ### Architecture and Ecosystem
 
-| Document | What it covers |
-|---|---|
-| [LingoFuse_LLM_Ecosystem_User_Guide.md](src/LingoFuse_LLM_Ecosystem_User_Guide.md) | Four core application components, two tool execution paths, capability matrix, streaming protocol |
-| [LingoFuse_LLM_Proxy_Compatibility_Guide.md](src/LingoFuse_LLM_Proxy_Compatibility_Guide.md) | 250+ OpenAI-compatible backends (cloud APIs, local servers, gateways, desktop clients) |
+**[LingoFuse_LLM_Ecosystem_User_Guide.md](src/LingoFuse_LLM_Ecosystem_User_Guide.md)**: Four core application components, two tool execution paths, capability matrix, streaming protocol.
+
+**[LingoFuse_LLM_Proxy_Compatibility_Guide.md](src/LingoFuse_LLM_Proxy_Compatibility_Guide.md)**: 250+ OpenAI-compatible backends (cloud APIs, local servers, gateways, desktop clients).
 
 ### Component Reference
 
-| Document | What it covers |
-|---|---|
-| [LingoFuse_LLM_Service_CLI_guide.md](src/LingoFuse_LLM_Service_CLI_guide.md) | Local inference service (`llm_service`) — text-only, embeddable |
-| [LingoFuse_LLM_Proxy_CLI_Guide.md](src/LingoFuse_LLM_Proxy_CLI_Guide.md) | Pure text forwarder (`llm_proxy`) — no tools |
-| [LingoFuse_LLM_Proxy_Tool_CLI_Guide.md](src/LingoFuse_LLM_Proxy_Tool_CLI_Guide.md) | Tool execution bridge (`llm_proxy_tool` / LTB) — server-side tools |
-| [llm_cpp_tool_User_Guide.md](src/llm_cpp_tool_User_Guide.md) | C++ command-line client — REPL, attachments, Structured Output |
+**[LingoFuse_LLM_Service_CLI_guide.md](src/LingoFuse_LLM_Service_CLI_guide.md)**: Local inference service (`llm_service`) — text-only, embeddable.
+
+**[LingoFuse_LLM_Proxy_CLI_Guide.md](src/LingoFuse_LLM_Proxy_CLI_Guide.md)**: Pure text forwarder (`llm_proxy`) — no tools.
+
+**[LingoFuse_LLM_Proxy_Tool_CLI_Guide.md](src/LingoFuse_LLM_Proxy_Tool_CLI_Guide.md)**: Tool execution bridge (`llm_proxy_tool` / LTB) — server-side tools.
+
+**[llm_cpp_tool_User_Guide.md](src/llm_cpp_tool_User_Guide.md)**: C++ command-line client — REPL, attachments, Structured Output.
 
 ### Model and Bridge
 
-| Document | What it covers |
-|---|---|
-| [NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.md](src/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.md) | Recommended multimodal model — download, quantization, deployment |
-| [Bridge_User_Guide.md](src/lingofuse/Bridge_User_Guide.md) | HTTP ↔ LingoFuse gateway and JSON repair service |
+**[NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.md](src/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.md)**: Recommended multimodal model — download, quantization, deployment.
+
+**[Bridge_User_Guide.md](src/lingofuse/Bridge_User_Guide.md)**: HTTP ↔ LingoFuse gateway and JSON repair service.
 
 ---
 
 ## Ecosystem
 
-| Repository | Role |
-|---|---|
-| [LingoFuse](https://github.com/PassByYou888/LingoFuse) | Core cross-language mesh |
-| [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) | Declaration → code generator |
-| [LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3) | Reference agent implementation |
-| [LingoFuse-pasAgent](https://github.com/PassByYou888/LingoFuse-pasAgent) | Earlier generation |
+**[LingoFuse](https://github.com/PassByYou888/LingoFuse)**: Core cross-language mesh.
+
+**[LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools)**: Declaration → code generator.
+
+**[LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3)**: Reference agent implementation.
+
+**[LingoFuse-pasAgent](https://github.com/PassByYou888/LingoFuse-pasAgent)**: Earlier generation.
 
 ---
 
-## License
+## Copyright and license
 
-MIT.
+The C++ integration source, adapters, demos and documentation in this repository were written by Lao Zhang and the LingoFuse Team and are released under the **MIT License** in [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). Keep the copyright and license notice when redistributing.
 
----
+No third-party source code, binary libraries or model weights are bundled in this repository. The C++ toolchain and standard library, the LingoFuse native runtime (MIT), and external LLM/runtime components are separate dependencies governed by their own licenses. Model weights mentioned in the documentation (for example NVIDIA Nemotron models) are not included and follow the publisher's license.
 
 **Maintainer**: LingoFuse Team
 **Status**: Active development

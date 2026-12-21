@@ -684,12 +684,9 @@ flowchart TB
 
 **File placement**:
 
-```
-<directory containing llm_service>/
-├── NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.gguf    <- main model (example architecture)
-├── NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q4_K_M.gguf       <- alternate architecture 1
-└── NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-Q4_K_XL.gguf   <- alternate architecture 2
-```
+- `<directory containing llm_service>/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.gguf` — <- main model (example architecture)
+- `<directory containing llm_service>/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q4_K_M.gguf` — <- alternate architecture 1
+- `<directory containing llm_service>/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-Q4_K_XL.gguf` — <- alternate architecture 2
 
 **Prerequisite: confirm the `llama-cpp-python` backend**
 
@@ -725,11 +722,8 @@ flowchart TB
 
 Place in the **LM Studio** (or other VLM backend) model directory:
 
-```
-<LM Studio model directory>/
-├── NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.gguf    <- main model
-└── mmproj-F16.gguf                                                  <- vision encoder
-```
+- `<LM Studio model directory>/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.gguf` — <- main model
+- `<LM Studio model directory>/mmproj-F16.gguf` — <- vision encoder
 
 #### 6.3.2 Loading in LM Studio
 

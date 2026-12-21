@@ -27,18 +27,15 @@ Go to the releases page and download the latest package:
 
 The package contains:
 
-```
-LingoFuse-cppAgent/
-├── agent_service.exe         # Beacon
-├── agent_api.exe             # Example tool provider
-├── llm_cpp_tool.exe          # C++ client (REPL + one-shot)
-├── llm_service.exe           # Local inference (optional)
-├── llm_proxy.exe             # Pure text forwarder
-├── llm_proxy_tool.exe        # Tool bridge (LTB)
-├── mcp_api_tool.exe          # MCP gateway
-├── LingoFuse64.dll           # Runtime library
-└── *.py                      # Python service components
-```
+- `LingoFuse-cppAgent/agent_service.exe` — Beacon
+- `LingoFuse-cppAgent/agent_api.exe` — Example tool provider
+- `LingoFuse-cppAgent/llm_cpp_tool.exe` — C++ client (REPL + one-shot)
+- `LingoFuse-cppAgent/llm_service.exe` — Local inference (optional)
+- `LingoFuse-cppAgent/llm_proxy.exe` — Pure text forwarder
+- `LingoFuse-cppAgent/llm_proxy_tool.exe` — Tool bridge (LTB)
+- `LingoFuse-cppAgent/mcp_api_tool.exe` — MCP gateway
+- `LingoFuse-cppAgent/LingoFuse64.dll` — Runtime library
+- `LingoFuse-cppAgent/*.py` — Python service components
 
 Extract the archive to a folder. That folder is your workspace.
 
