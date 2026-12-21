@@ -760,11 +760,11 @@ Send an image directly in the LM Studio GUI to test. If LM Studio understands th
 
 | Scenario | Component | Memory/VRAM (estimate) |
 |---|---|---|
-| **Text-only** | `llm_service` + 8K context | ~24–26 GB RAM |
-| **Text-only** | `llm_service` + 32K context | ~28–30 GB RAM |
-| **Text-only** | `llm_service` + full GPU offload + 8K context | ~20 GB VRAM |
-| **Multimodal** | LM Studio + mmproj-F16 + 8K context | ~24–26 GB VRAM/RAM + a few hundred MB for mmproj |
-| **Multimodal** | LM Studio + mmproj-F16 + 32K context | ~28–30 GB VRAM/RAM + a few hundred MB for mmproj |
+| **Text-only** | `llm_service` + 8K context | ~24–26 GB of RAM |
+| **Text-only** | `llm_service` + 32K context | ~28–30 GB of RAM |
+| **Text-only** | `llm_service` + full GPU offload + 8K context | ~20 GB of VRAM |
+| **Multimodal** | LM Studio + mmproj-F16 + 8K context | ~24–26 GB of VRAM/RAM + a few hundred MB for mmproj |
+| **Multimodal** | LM Studio + mmproj-F16 + 32K context | ~28–30 GB of VRAM/RAM + a few hundred MB for mmproj |
 
 > **Notes**:
 > - The main model itself is about 19.7 GB (varies slightly by quantization).
@@ -775,9 +775,9 @@ Send an image directly in the LM Studio GUI to test. If LM Studio understands th
 
 ```mermaid
 flowchart LR
-    A["26 GB RAM"] --> A1["8K context<br/>text-only / multimodal"]
-    B["30 GB RAM"] --> B1["32K context<br/>text-only / multimodal"]
-    C["20 GB VRAM"] --> C1["full GPU offload<br/>8K context"]
+    A["26 GB of RAM"] --> A1["8K context<br/>text-only / multimodal"]
+    B["30 GB of RAM"] --> B1["32K context<br/>text-only / multimodal"]
+    C["20 GB of VRAM"] --> C1["full GPU offload<br/>8K context"]
 
     style A fill:#B7791F,stroke:#7E5109,stroke-width:3px,color:#FFFFFF
     style B fill:#1A5490,stroke:#0D2F52,stroke-width:3px,color:#FFFFFF
@@ -875,7 +875,7 @@ The 30B knowledge reserve enables the model to handle complex **multi-step reaso
 
 ### 7.4 CPU inference (~20 tokens/s)
 
-Because each token activates only 3B parameters, CPU inference speed is significantly better than traditional 30B dense models. On modern CPUs with AVX2 support (12th-gen Core i5+ / Ryzen 5000+), with reasonable thread settings, **15–25 tokens/s** is achievable, satisfying the real-time needs of daily conversation and agent calls.
+Because each token activates only 3B parameters, CPU inference speed is significantly better than traditional 30B dense models. On modern CPUs with AVX2 support , with reasonable thread settings, **15–25 tokens/s** is achievable, satisfying the real-time needs of daily conversation and agent calls.
 
 > **Note**: this is the **text-only inference speed**. Multimodal inference speed depends on the VLM backend implementation and is usually slightly slower (visual tokens require extra encoding).
 
