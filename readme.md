@@ -235,7 +235,7 @@ The client is unaware of the tool. Your C++ function is the only thing that actu
 ### Step 1 — Clone LingoFuse
 
 ```bash
-git clone https://github.com/PassByYou888/LingoFuse.git
+git clone https://gitee.com/passbyyou888/lingo-fuse.git
 ```
 
 The C++ interface directory is `LingoFuse/cpp/`. It contains the five header and source files required by cppAgent, plus runtime libraries in `LingoFuse/Binary/`.
@@ -368,10 +368,10 @@ python llm_proxy_tool.py --backend-url http://127.0.0.1:1234/v1
 
 | Repository | Role |
 |---|---|
-| [LingoFuse](https://github.com/PassByYou888/LingoFuse) | Core cross-language mesh |
-| [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) | Declaration → code generator |
-| [LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3) | Reference agent implementation |
-| [LingoFuse-pasAgent](https://github.com/PassByYou888/LingoFuse-pasAgent) | Earlier generation |
+| [LingoFuse](https://gitee.com/passbyyou888/lingo-fuse) | Core cross-language mesh |
+| [LingoFuse-Tools](https://gitee.com/passbyyou888/LingoFuse-Tools) | Declaration → code generator |
+| [LingoFuse-pasAgent-v3](https://gitee.com/passbyyou888/LingoFuse-pasAgent-v3) | Reference agent implementation |
+| [LingoFuse-pasAgent](https://gitee.com/passbyyou888/LingoFuse-pasAgent) | Earlier generation |
 
 ---
 

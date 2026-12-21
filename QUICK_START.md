@@ -23,7 +23,7 @@ No CMake. No Visual Studio. No Python runtime setup. The pre-built package conta
 
 Go to the releases page and download the latest package:
 
-**https://github.com/PassByYou888/LingoFuse-cppAgent/releases**
+**https://gitee.com/passbyyou888/LingoFuse-cppAgent/releases**
 
 The package contains:
 

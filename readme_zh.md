@@ -263,7 +263,7 @@ flowchart LR
 ### 第 1 步——克隆 LingoFuse
 
 ```bash
-git clone https://github.com/PassByYou888/LingoFuse.git
+git clone https://gitee.com/passbyyou888/lingo-fuse.git
 ```
 
 C++ 接口目录是 `LingoFuse/cpp/`，包含 cppAgent 所需的五个头文件和源文件，以及 `LingoFuse/Binary/` 中的运行时库。
@@ -396,10 +396,10 @@ python llm_proxy_tool.py --backend-url http://127.0.0.1:1234/v1
 
 | 仓库                                                                           | 角色              |
 | ------------------------------------------------------------------------------ | ----------------- |
-| [LingoFuse](https://github.com/PassByYou888/LingoFuse)                         | 核心跨语言网格    |
-| [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools)             | 声明 → 代码生成器 |
-| [LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3) | 参考 Agent 实现   |
-| [LingoFuse-pasAgent](https://github.com/PassByYou888/LingoFuse-pasAgent)       | 上一代实现        |
+| [LingoFuse](https://gitee.com/passbyyou888/lingo-fuse)                         | 核心跨语言网格    |
+| [LingoFuse-Tools](https://gitee.com/passbyyou888/LingoFuse-Tools)             | 声明 → 代码生成器 |
+| [LingoFuse-pasAgent-v3](https://gitee.com/passbyyou888/LingoFuse-pasAgent-v3) | 参考 Agent 实现   |
+| [LingoFuse-pasAgent](https://gitee.com/passbyyou888/LingoFuse-pasAgent)       | 上一代实现        |
 
 ---
 
