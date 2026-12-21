@@ -221,12 +221,13 @@ flowchart TB
 
 ### 组件
 
-| 组件                          | 语言   | 职责                           |
-| ----------------------------- | ------ | ------------------------------ |
-| `agent_service`               | C++    | Beacon。每个网格一个。         |
-| `agent_api`                   | C++    | 工具提供者。替换为你的函数。   |
-| `llm_cpp_tool` + `llm_client` | C++    | 客户端 SDK + CLI / REPL。      |
-| `llm_proxy_tool.py`           | Python | 服务端工具执行。客户端零改动。 |
+**`agent_service`**：语言：C++；Beacon。每个网格一个。
+
+**`agent_api`**：语言：C++；工具提供者。替换为你的函数。
+
+**`llm_cpp_tool` + `llm_client`**：语言：C++；客户端 SDK + CLI / REPL。
+
+**`llm_proxy_tool.py`**：语言：Python；服务端工具执行。客户端零改动。
 
 配套服务：`llm_service.py`、`llm_proxy.py`、`bridge.py`、`mcp_api_tool.py`。
 
@@ -252,13 +253,15 @@ flowchart LR
 
 ### 前置条件
 
-| 项目           | 版本                                                       |
-| -------------- | ---------------------------------------------------------- |
-| **CMake**      | 3.16+                                                      |
-| **C++ 编译器** | MSVC 2019+（Windows）、GCC 9+（Linux）、Clang 10+（macOS） |
-| **C++ 标准**   | C++17                                                      |
-| **Python**     | 3.10+（用于 Python 服务层）                                |
-| **LingoFuse**  | 最新 main 分支                                             |
+**CMake**：3.16+。
+
+**C++ 编译器**：MSVC 2019+（Windows）、GCC 9+（Linux）、Clang 10+（macOS）。
+
+**C++ 标准**：C++17。
+
+**Python**：3.10+（用于 Python 服务层）。
+
+**LingoFuse**：最新 main 分支。
 
 ### 第 1 步——克隆 LingoFuse
 
@@ -310,23 +313,25 @@ cmake --build ../build -j
 
 可执行文件写入 `src/`：
 
-| 产物                                 | 类型       | 说明                |
-| ------------------------------------ | ---------- | ------------------- |
-| `agent_service`                      | 可执行文件 | Beacon / 工具注册表 |
-| `agent_api`                          | 可执行文件 | 工具提供者模板      |
-| `llm_cpp_tool`                       | 可执行文件 | C++ LLM CLI / REPL  |
-| `llm_client.lib` / `libllm_client.a` | 静态库     | 链接到你的 C++ 应用 |
-| `lingofuse_c_wrapper.lib` / `.a`     | 静态库     | C ABI 动态加载器    |
+**`agent_service`**：类型：可执行文件；Beacon / 工具注册表。
+
+**`agent_api`**：类型：可执行文件；工具提供者模板。
+
+**`llm_cpp_tool`**：类型：可执行文件；C++ LLM CLI / REPL。
+
+**`llm_client.lib` / `libllm_client.a`**：类型：静态库；链接到你的 C++ 应用。
+
+**`lingofuse_c_wrapper.lib` / `.a`**：类型：静态库；C ABI 动态加载器。
 
 ### 第 5 步——放置运行时库
 
 从 `LingoFuse/Binary/` 复制 LingoFuse 运行时库到可执行文件旁边：
 
-| 平台    | 文件                 |
-| ------- | -------------------- |
-| Windows | `LingoFuse64.dll`    |
-| Linux   | `liblingofuse.so`    |
-| macOS   | `liblingofuse.dylib` |
+**Windows**：文件：`LingoFuse64.dll`。
+
+**Linux**：文件：`liblingofuse.so`。
+
+**macOS**：文件：`liblingofuse.dylib`。
 
 ### 第 6 步——安装 Python 依赖
 
@@ -362,52 +367,51 @@ python llm_proxy_tool.py --backend-url http://127.0.0.1:1234/v1
 
 ### 从这里开始
 
-| 文档                                                                                                                 | 内容                                                                                                            |
-| -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [**QUICK_START.md**](QUICK_START.md)                                                                                 | 15 分钟跑通 LLM，使用预构建包，不需要编译器。                                                                   |
-| [**LingoFuse-cppAgent_Real_World_Application_Workflows.md**](LingoFuse-cppAgent_Real_World_Application_Workflows.md) | 真实工程工作流——量化定价、跨语言复用、私有 AI、AI 辅助 C++ 开发、企业平台。谁做事、什么时候触发、输出长什么样。 |
+**[QUICK_START.md](QUICK_START.md)**：15 分钟跑通 LLM，使用预构建包，不需要编译器。
+
+**[LingoFuse-cppAgent_Real_World_Application_Workflows.md](LingoFuse-cppAgent_Real_World_Application_Workflows.md)**：真实工程工作流——量化定价、跨语言复用、私有 AI、AI 辅助 C++ 开发、企业平台。谁做事、什么时候触发、输出长什么样。
 
 ### 架构与生态
 
-| 文档                                                                                         | 内容                                                         |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| [LingoFuse_LLM_Ecosystem_User_Guide.md](src/LingoFuse_LLM_Ecosystem_User_Guide.md)           | 四个核心应用组件、两条工具执行路径、能力矩阵、流式协议       |
-| [LingoFuse_LLM_Proxy_Compatibility_Guide.md](src/LingoFuse_LLM_Proxy_Compatibility_Guide.md) | 250+ OpenAI 兼容后端（云 API、本地服务器、网关、桌面客户端） |
+**[LingoFuse_LLM_Ecosystem_User_Guide.md](src/LingoFuse_LLM_Ecosystem_User_Guide.md)**：四个核心应用组件、两条工具执行路径、能力矩阵、流式协议。
+
+**[LingoFuse_LLM_Proxy_Compatibility_Guide.md](src/LingoFuse_LLM_Proxy_Compatibility_Guide.md)**：250+ OpenAI 兼容后端（云 API、本地服务器、网关、桌面客户端）。
 
 ### 组件参考
 
-| 文档                                                                               | 内容                                             |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------ |
-| [LingoFuse_LLM_Service_CLI_guide.md](src/LingoFuse_LLM_Service_CLI_guide.md)       | 本地推理服务（`llm_service`）——纯文本、可嵌入    |
-| [LingoFuse_LLM_Proxy_CLI_Guide.md](src/LingoFuse_LLM_Proxy_CLI_Guide.md)           | 纯文本转发器（`llm_proxy`）——不含工具            |
-| [LingoFuse_LLM_Proxy_Tool_CLI_Guide.md](src/LingoFuse_LLM_Proxy_Tool_CLI_Guide.md) | 工具执行桥（`llm_proxy_tool` / LTB）——服务端工具 |
-| [llm_cpp_tool_User_Guide.md](src/llm_cpp_tool_User_Guide.md)                       | C++ 命令行客户端——REPL、附件、结构化输出         |
+**[LingoFuse_LLM_Service_CLI_guide.md](src/LingoFuse_LLM_Service_CLI_guide.md)**：本地推理服务（`llm_service`）——纯文本、可嵌入。
+
+**[LingoFuse_LLM_Proxy_CLI_Guide.md](src/LingoFuse_LLM_Proxy_CLI_Guide.md)**：纯文本转发器（`llm_proxy`）——不含工具。
+
+**[LingoFuse_LLM_Proxy_Tool_CLI_Guide.md](src/LingoFuse_LLM_Proxy_Tool_CLI_Guide.md)**：工具执行桥（`llm_proxy_tool` / LTB）——服务端工具。
+
+**[llm_cpp_tool_User_Guide.md](src/llm_cpp_tool_User_Guide.md)**：C++ 命令行客户端——REPL、附件、结构化输出。
 
 ### 模型与桥接
 
-| 文档                                                                                                                         | 内容                                  |
-| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| [NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.md](src/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.md) | 推荐多模态模型——下载、量化、部署      |
-| [Bridge_User_Guide.md](src/lingofuse/Bridge_User_Guide.md)                                                                   | HTTP ↔ LingoFuse 网关与 JSON 修复服务 |
+**[NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.md](src/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-IQ4_XS.md)**：推荐多模态模型——下载、量化、部署。
+
+**[Bridge_User_Guide.md](src/lingofuse/Bridge_User_Guide.md)**：HTTP ↔ LingoFuse 网关与 JSON 修复服务。
 
 ---
 
 ## 生态
 
-| 仓库                                                                           | 角色              |
-| ------------------------------------------------------------------------------ | ----------------- |
-| [LingoFuse](https://gitee.com/passbyyou888/lingo-fuse)                         | 核心跨语言网格    |
-| [LingoFuse-Tools](https://gitee.com/passbyyou888/LingoFuse-Tools)             | 声明 → 代码生成器 |
-| [LingoFuse-pasAgent-v3](https://gitee.com/passbyyou888/LingoFuse-pasAgent-v3) | 参考 Agent 实现   |
-| [LingoFuse-pasAgent](https://gitee.com/passbyyou888/LingoFuse-pasAgent)       | 上一代实现        |
+**[LingoFuse](https://gitee.com/passbyyou888/lingo-fuse)**：核心跨语言网格。
+
+**[LingoFuse-Tools](https://gitee.com/passbyyou888/LingoFuse-Tools)**：声明 → 代码生成器。
+
+**[LingoFuse-pasAgent-v3](https://gitee.com/passbyyou888/LingoFuse-pasAgent-v3)**：参考 Agent 实现。
+
+**[LingoFuse-pasAgent](https://gitee.com/passbyyou888/LingoFuse-pasAgent)**：上一代实现。
 
 ---
 
-## 许可证
+## 版权与授权协议
 
-MIT。
+本仓库的 C++ 集成层源码、适配器、示例与文档由老张与 LingoFuse 团队编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布（Copyright (c) 2026 老张）；再分发时保留版权声明与许可声明。
 
----
+本仓库不随仓打包第三方源码、二进制库或模型权重。C++ 工具链与标准库、LingoFuse 原生运行时（MIT）以及外部 LLM/运行时组件均为独立依赖，分别适用各自许可。文档中提到的模型权重（例如 NVIDIA Nemotron 系列）不包含在本仓库中，使用前请遵守对应发布方的许可。
 
 **维护者**：LingoFuse 团队
 **状态**：活跃开发中
