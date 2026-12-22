@@ -420,11 +420,20 @@ python llm_proxy_tool.py --backend-url http://127.0.0.1:1234/v1
 
 ---
 
+## 项目依赖关系
+
+- 构建与运行所需的工具链、第三方组件与模型等依赖见上文对应章节。
+- 相关仓库与项目：[LingoFuse](https://github.com/PassByYou888/LingoFuse)、[LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools)、[LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3)、[LingoFuse-pasAgent](https://github.com/PassByYou888/LingoFuse-pasAgent)。
+
+---
+
 ## 技术体系构成
 
 按项目源码文件归类：
 
 - 跨语言 RPC 与分布式体系（S07）
+
+---
 
 ## 代码量统计
 
@@ -447,3 +456,9 @@ python llm_proxy_tool.py --backend-url http://127.0.0.1:1234/v1
 - DeepSeek（deepseek-v4-pro 白天价）：约 ¥153（$21.59）
 - Claude（Claude Sonnet 5.5/5.6）：约 ¥330（$46.46）
 - GPT（GPT-6.2 Sol）：约 ¥330（$46.46）
+
+---
+
+## 关于作者
+
+**老张（QQ: 600585）** — 独立开发者（PassByYou888），长期维护 Z 系开源项目。项目与反馈：<https://github.com/PassByYou888>。

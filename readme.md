@@ -392,11 +392,20 @@ No third-party source code, binary libraries or model weights are bundled in thi
 
 ---
 
+## Dependencies
+
+- Toolchains, third-party components, models and other dependencies required for building and running are described in the corresponding sections above.
+- Related repositories and projects: [LingoFuse](https://github.com/PassByYou888/LingoFuse), [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools), [LingoFuse-pasAgent-v3](https://github.com/PassByYou888/LingoFuse-pasAgent-v3), [LingoFuse-pasAgent](https://github.com/PassByYou888/LingoFuse-pasAgent).
+
+---
+
 ## Technology Systems
 
 Classified by source files:
 
 - Cross-Language RPC & Distributed Systems (S07)
+
+---
 
 ## Code Statistics
 
@@ -419,3 +428,9 @@ Classified by source files:
 - DeepSeek (deepseek-v4-pro daytime): about ¥153 ($21.59)
 - Claude (Claude Sonnet 5.5/5.6): about ¥330 ($46.46)
 - GPT (GPT-6.2 Sol): about ¥330 ($46.46)
+
+---
+
+## About the author
+
+**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.
