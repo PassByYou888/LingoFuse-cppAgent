@@ -403,3 +403,15 @@ Classified by source files:
 - Code files: 66
 - Language breakdown: Python 21,142 (84.9%); C/C++ 3,329 (13.4%); Shell/Bat/PS 439 (1.8%)
 - Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and an average of 1.5 failed attempts (1 success + 1.5 failed retries = 2.5 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+
+- Source size: about 387,177 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 4,839,712 input tokens, about 1,935,885 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥95.83 ($13.50)
+- Claude (Claude Sonnet 5.5/5.6): about ¥206 ($29.04)
+- GPT (GPT-6.2 Sol): about ¥206 ($29.04)
