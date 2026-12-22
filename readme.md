@@ -392,11 +392,19 @@ No third-party source code, binary libraries or model weights are bundled in thi
 
 ---
 
+## Dependencies
+
+- This repository is a standalone project and declares no mandatory dependency on other repositories in the family; toolchains, third-party components, models and other build/runtime requirements are described in the corresponding sections above.
+
+---
+
 ## Technology Systems
 
 Classified by source files:
 
 - Cross-Language RPC & Distributed Systems (S07)
+
+---
 
 ## Code Statistics
 
@@ -419,3 +427,9 @@ Classified by source files:
 - DeepSeek (deepseek-v4-pro daytime): about ¥153 ($21.59)
 - Claude (Claude Sonnet 5.5/5.6): about ¥330 ($46.46)
 - GPT (GPT-6.2 Sol): about ¥330 ($46.46)
+
+---
+
+## About the author
+
+**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.
