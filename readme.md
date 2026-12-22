@@ -387,3 +387,19 @@ No third-party source code, binary libraries or model weights are bundled in thi
 
 **Maintainer**: LingoFuse Team
 **Status**: Active development
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Cross-Language RPC & Distributed Systems (S07)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 24,910
+- Physical lines: 33,257
+- Code files: 66
+- Language breakdown: Python 21,142 (84.9%); C/C++ 3,329 (13.4%); Shell/Bat/PS 439 (1.8%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
