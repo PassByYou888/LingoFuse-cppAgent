@@ -36,7 +36,7 @@ The library is fast, battle-tested, and used by production risk systems. The tea
    - an AI-agent tool schema,
    - a CLI command,
    - a LingoFuse cross-language plugin.
-3. The platform team deploys the local `llm_service` or routes requests through `llm_proxy`.
+3. The platform team runs Z-AgentHub and exposes the function as a native LingoFuse tool provider over `ipc:z_agenthub`.
 4. The internal chat agent can now invoke the generated tools.
 
 ### Day-in-the-Life Example
@@ -149,7 +149,7 @@ A financial, healthcare, or defense contractor has strict data residency rules. 
 ### cppAgent Workflow
 
 1. Internal C++ tools are declared as agent-accessible functions.
-2. `llm_service` runs a local model, or `llm_proxy` forwards plain text to an approved internal LLM endpoint.
+2. Z-AgentHub runs a local model or routes to an approved internal LLM endpoint through its model gateway.
 3. The AI agent plans and calls local tools.
 4. All data remains inside the controlled environment.
 
@@ -313,13 +313,13 @@ A large enterprise has many C++ systems: trading engines, real-time risk, simula
 
 ## Summary Matrix
 
-| Workflow | Realistic User | Trigger | cppAgent Role | Key Benefit |
+| Workflow | User | Trigger | cppAgent Role | Benefit |
 |---|---|---|---|---|
-| Quant pricing desk | Portfolio manager, quant | Natural-language scenario request | Exposes C++ pricing functions as agent tools | Fast, auditable risk analysis |
-| Cross-language reuse | Data scientist, front-end engineer | Notebook, dashboard, CLI | LingoFuse RPC mesh | One declaration, many languages |
-| Private AI agent | Security analyst, compliance | Sensitive internal query | Local `llm_service` / `llm_proxy` | Data stays inside the network |
-| AI-assisted C++ dev | C++ developer, CI engineer | Pull request, debug session | Generated CLI and agent tools | Context-aware review and debugging |
-| Enterprise agent platform | Platform architect, support engineer | Cross-system investigation | Standard C++ integration layer | Reusable, governed tool ecosystem |
+| Quant pricing desk | Portfolio manager | Scenario request | C++ pricing as tools | Auditable risk analysis |
+| Cross-language reuse | Data scientist, FE dev | Notebook, CLI, dashboard | LingoFuse RPC mesh | Declare once, use anywhere |
+| Private AI agent | Security, compliance | Sensitive query | C++ tools + Hub gateway | Data stays inside network |
+| AI-assisted C++ dev | C++ dev, CI engineer | PR, debug session | Generated CLI and tools | Context-aware review and debug |
+| Enterprise agent platform | Platform architect, support | Cross-system investigation | Standard C++ integration layer | Reusable tool ecosystem |
 
 ---
 
