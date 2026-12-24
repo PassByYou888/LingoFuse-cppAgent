@@ -1,10 +1,55 @@
 # LingoFuse-cppAgent — C++ Client and Tool Provider for Z-AgentHub
 
+English | [简体中文](readme_zh.md)
+
 > **Development philosophy: human-centered, AI-assisted.** You can take this repository and continue development without AI, using the source code, documentation and standard engineering workflows.
 
 **LingoFuse-cppAgent is the official C++ client and native tool-provider repository for [Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub). It no longer ships a self-hosted Python LLM/agent service.**
 
 All agent capabilities — local or remote models, multimodal input, structured output, sessions, task orchestration, MCP and authentication — live in Z-AgentHub. The C++ side only calls the unified LingoFuse JSON protocol and exposes native C++ functions as LingoFuse tools.
+
+---
+
+<!-- z-agenthub-language-fit-start -->
+
+## Why C++ engines deserve a first-class Agent path
+
+The people who maintain vision pipelines, media tools, CAD kernels and simulation engines already own the hard part: fast, tested native code. What they lack is a clean way for an Agent to call that code without adding a Python or HTTP layer around every library.
+
+### Engine task: old friction vs. Agent path
+
+| Task | Without this path | With the C++ client |
+| --- | --- | --- |
+| Re-run a failed job | Hand-written CLI flags | Session recalls parameters |
+| Expose a new kernel | Python or HTTP wrapper | Native LingoFuse tool |
+| Compare batch output | Manual scripts and logs | Agent collects metrics |
+
+### How a native call reaches the Agent
+
+```mermaid
+flowchart TD
+    Ask["Engineer asks for a batch run"] --> Hub["Z-AgentHub plans the task"]
+    Hub -->|"LingoFuse JSON"| HubClient["z_agenthub HubClient"]
+    HubClient --> Tool["C++ tool provider"]
+    Tool --> Engine["Existing C++17 engine"]
+    Engine --> Artifact["Frames, logs and metrics"]
+    Artifact --> Hub
+    Hub --> Review["Engineer reviews evidence"]
+```
+
+### Where the extra layer hurts
+
+- A memory or lifetime bug in an adapter can look like an Agent failure, so every new tool starts with a painful debugging session.
+- Supporting Windows, Linux and macOS turns one small wrapper into a build matrix, a package hunt and an ABI negotiation.
+- Most LLM tooling assumes a scripting runtime; teams end up maintaining a second service just to expose one C++ function.
+
+### What this client makes possible
+
+- Expose an existing C++17 library as a LingoFuse tool provider and let Z-AgentHub plan when to call it; native code still owns memory, threads and performance.
+- Run parameter sweeps, batch jobs and diagnostics from a normal session while the heavy work stays inside the engine process.
+- Keep one shared Z-AgentHub session across C++, TypeScript, C# and Pascal callers instead of inventing a new gateway for each product.
+
+The Agent reasons in Z-AgentHub; C++ keeps doing what it is good at. This repository is the typed client, probe and tool-provider sample, not a second LLM runtime.
 
 ---
 

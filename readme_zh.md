@@ -1,10 +1,55 @@
 # LingoFuse-cppAgent — Z-AgentHub 的 C++ 客户端与工具提供者
 
+[English](readme.md) | 简体中文
+
 > **开发理念：以人类为中心，借助 AI 的力量。** 离开 AI 之后，你可以依靠源码、文档和常规工程流程接手并继续开发。
 
 **LingoFuse-cppAgent 是 [Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub) 的 C++ 官方客户端与原生工具提供者仓库，已移除自建 Python LLM/Agent 服务体系。**
 
 所有智能体能力——本地/远程模型、多模态输入、结构化输出、会话、任务编排、MCP 与鉴权——统一由 Z-AgentHub 提供。C++ 侧只调用统一的 LingoFuse JSON 协议，并把原生 C++ 函数暴露为 LingoFuse 工具。
+
+---
+
+<!-- z-agenthub-language-fit-start -->
+
+## 为什么 C++ 引擎应当拥有原生的 Agent 通路
+
+维护视觉管线、音视频工具、CAD 内核和仿真引擎的人，已经把最难的部分做好了：快、稳定、经过测试的原生代码。他们缺的是一条让 Agent 直接调用这些代码的路，而不是在每个库外面再糊一层 Python 或 HTTP。
+
+### 引擎任务：旧摩擦与 Agent 通路
+
+| 任务 | 过去怎么做 | 接入本客户端 |
+| --- | --- | --- |
+| 重跑失败任务 | 手写命令行参数 | 会话自动带上参数 |
+| 暴露新内核 | 再包 Python 或 HTTP | 原生 LingoFuse 工具 |
+| 对比批处理结果 | 人工翻日志和脚本 | Agent 汇总指标 |
+
+### 一次原生调用怎样到达 Agent
+
+```mermaid
+flowchart TD
+    Ask["工程师提出批处理需求"] --> Hub["Z-AgentHub 规划任务"]
+    Hub -->|"LingoFuse JSON"| HubClient["z_agenthub HubClient"]
+    HubClient --> Tool["C++ 工具提供者"]
+    Tool --> Engine["现有 C++17 引擎"]
+    Engine --> Artifact["帧、日志与指标"]
+    Artifact --> Hub
+    Hub --> Review["工程师核对结果"]
+```
+
+### 多出来那层胶水，痛在哪里
+
+- 适配层里的内存或生命周期错误，最后常被误判成 Agent 故障；每接一个工具都像重新排查一次。
+- Windows、Linux、macOS 三端构建让一个小包装变成构建矩阵、依赖搜寻和 ABI 对账。
+- 多数 LLM 工具链默认脚本运行时；为了暴露一个 C++ 函数，团队要长期多维护一个服务。
+
+### 这个客户端能带来什么
+
+- 把现有 C++17 库暴露成 LingoFuse 工具提供者，由 Z-AgentHub 决定何时调用；内存、线程和性能仍归原生代码管。
+- 在普通会话里发起参数扫描、批处理和诊断，重活始终留在引擎进程内。
+- 让 C++、TypeScript、C#、Pascal 调用方共享同一个 Z-AgentHub 会话，不必为每个产品再造网关。
+
+推理和规划发生在 Z-AgentHub，C++ 继续做它擅长的事。本仓库是类型化客户端、探针和工具提供者示例，不是第二套 LLM 运行时。
 
 ---
 
