@@ -213,7 +213,7 @@ MIT. See [LICENSE](LICENSE).
 - **Root license**: MIT (see the root `LICENSE`); third-party components (if any) retain their own licenses.
 - **Source redistribution**: keep the root `LICENSE`, copyright notices, source-file headers and third-party license notices; when modifying third-party files, keep the original notices and state the changes.
 - **Binary and model distribution**: ship this repository's license and third-party notices with the package; if Release assets contain third-party libraries or models, attach their full license texts and attribution as required upstream.
-- **Commercial / closed-source distribution**: LGPL permits combination with proprietary programs as long as linking, source-code availability and replaceability obligations are met; check every obligation before static linking or modifying the library itself.
+- **Commercial / closed-source distribution**: you may use the original parts after retaining the copyright and license notices; if GPL/LGPL/proprietary third-party files are included, check their obligations item by item and replace them or obtain a license first.
 - **Patents and standards**: where codecs, algorithms, models or industry standards are involved, the repository license grants no patent license; perform your own FTO / patent assessment before commercial distribution.
 - **No warranty**: the software is provided "as is", without warranties of merchantability, fitness for a particular purpose or non-infringement; use at your own risk.
 - **Conclusion**: if you cannot accept any residual risk above, replace the relevant components, obtain a license, or stop using or distributing the project.
