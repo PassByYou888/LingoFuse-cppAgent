@@ -1,6 +1,8 @@
 # LingoFuse-cppAgent — Z-AgentHub 的 C++ 客户端与工具提供者
 
-[English](readme.md) | 简体中文
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [github.com/PassByYou888/Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/LingoFuse-cppAgent/issues)
+
+> 中文版：[readme_zh.md](readme_zh.md) | English version: [readme.md](readme.md)
 
 > **开发理念：以人类为中心，借助 AI 的力量。** 离开 AI 之后，你可以依靠源码、文档和常规工程流程接手并继续开发。
 
